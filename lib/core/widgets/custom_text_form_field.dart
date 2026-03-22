@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruit_dashboard/core/utils/app_colors.dart';
 import 'package:fruit_dashboard/core/utils/app_text_styles.dart';
 
 class CustomTextFormField extends StatelessWidget {
@@ -9,8 +10,10 @@ class CustomTextFormField extends StatelessWidget {
     this.suffixIcon,
     this.onSaved,
     this.obscureText = false,
-    this.textDirection, this.maxLines,
+    this.textDirection,
+    this.maxLines = 1,
   });
+
   final int? maxLines;
   final TextDirection? textDirection;
   final String hintText;
@@ -18,36 +21,49 @@ class CustomTextFormField extends StatelessWidget {
   final Widget? suffixIcon;
   final void Function(String?)? onSaved;
   final bool obscureText;
+
   @override
   Widget build(BuildContext context) {
+    final isMultiline = (maxLines ?? 1) > 1;
+
     return TextFormField(
       maxLines: maxLines,
       obscureText: obscureText,
       onSaved: onSaved,
+      textDirection: textDirection,
+      keyboardType: textInputType,
       validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'this field is required';
+        if (value == null || value.trim().isEmpty) {
+          return 'This field is required';
         }
         return null;
       },
-      keyboardType: textInputType,
+      style: TextStyles.semiBold13.copyWith(color: AppColors.textPrimary),
       decoration: InputDecoration(
-        suffixIcon: suffixIcon,
-        hintStyle: TextStyles.bold13.copyWith(color: const Color(0xFF949D9E)),
         hintText: hintText,
+        hintStyle: TextStyles.regular13.copyWith(
+          color: AppColors.textSecondary,
+        ),
+        suffixIcon: suffixIcon,
         filled: true,
-        fillColor: const Color(0xFFF9FAFA),
-        border: buildBorder(),
-        enabledBorder: buildBorder(),
-        focusedBorder: buildBorder(),
+        fillColor: const Color(0xFFFFFCF8),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: isMultiline ? 16 : 18,
+        ),
+        border: _buildBorder(const Color(0xFFEADFD2)),
+        enabledBorder: _buildBorder(const Color(0xFFEADFD2)),
+        focusedBorder: _buildBorder(AppColors.primaryColor, width: 1.4),
+        errorBorder: _buildBorder(const Color(0xFFD93025)),
+        focusedErrorBorder: _buildBorder(const Color(0xFFD93025), width: 1.4),
       ),
     );
   }
 
-  OutlineInputBorder buildBorder() {
+  OutlineInputBorder _buildBorder(Color color, {double width = 1}) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(4),
-      borderSide: const BorderSide(width: 1, color: Color(0xFFE6E9E9)),
+      borderRadius: BorderRadius.circular(18),
+      borderSide: BorderSide(color: color, width: width),
     );
   }
 }

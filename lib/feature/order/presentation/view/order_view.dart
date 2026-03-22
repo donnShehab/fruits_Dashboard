@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruit_dashboard/core/helper_function/get_order_dummy_data.dart';
 import 'package:fruit_dashboard/core/services/get_it_services.dart';
+import 'package:fruit_dashboard/core/utils/app_colors.dart';
 import 'package:fruit_dashboard/core/widgets/build_app_bar.dart';
 import 'package:fruit_dashboard/feature/order/domain/repos/orders_repo.dart';
 import 'package:fruit_dashboard/feature/order/presentation/view/cubit/fetch_orders/fetch_order_cubit.dart';
@@ -25,8 +26,9 @@ class OrderView extends StatelessWidget {
         ),
       ],
       child: Scaffold(
+        backgroundColor: AppColors.backgroundColor,
         appBar: buildAppBar('Order'),
-        body: UpdateOrderBuilder(child: OrdersViewBodyBuilder()),
+        body: const UpdateOrderBuilder(child: OrdersViewBodyBuilder()),
       ),
     );
   }
@@ -53,16 +55,23 @@ class _OrdersViewBodyBuilderState extends State<OrdersViewBodyBuilder> {
         if (state is FetchOrderSuccess) {
           return OrderViewBody(orders: state.orders);
         } else if (state is FetchOrderFailure) {
-          return Center(child: Text(state.errMessage));
+          return Center(
+            child: Text(
+              state.errMessage,
+              style: const TextStyle(color: AppColors.textPrimary),
+            ),
+          );
         } else {
           return Skeletonizer(
             enabled: true,
-            child: OrderViewBody(orders: [
-              getOrderDummy(),
-              getOrderDummy(),
-              getOrderDummy(),
-              getOrderDummy(),
-            ]),
+            child: OrderViewBody(
+              orders: [
+                getOrderDummy(),
+                getOrderDummy(),
+                getOrderDummy(),
+                getOrderDummy(),
+              ],
+            ),
           );
         }
       },

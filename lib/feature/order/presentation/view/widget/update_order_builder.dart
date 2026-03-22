@@ -8,6 +8,7 @@ import 'package:fruit_dashboard/feature/order/presentation/view/cubit/update_ord
 class UpdateOrderBuilder extends StatelessWidget {
   const UpdateOrderBuilder({super.key, required this.child});
   final Widget child;
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<UpdateOrderCubit, UpdateOrderState>(
@@ -20,10 +21,10 @@ class UpdateOrderBuilder extends StatelessWidget {
       listener: (context, state) {
         if (state is UpdateOrderSuccess) {
           showBar(context, 'Order updated successfully');
-                context.read<FetchOrderCubit>().fetchOrders();
+          context.read<FetchOrderCubit>().fetchOrders();
         }
         if (state is UpdateOrderFailure) {
-          showBar(context, '${state.errMessage}');
+          showBar(context, state.errMessage);
         }
       },
     );

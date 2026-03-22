@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruit_dashboard/constants.dart';
+import 'package:fruit_dashboard/core/helper_function/app_router.dart';
 import 'package:fruit_dashboard/core/services/cloudinary_service.dart';
 import 'package:fruit_dashboard/core/utils/app_colors.dart';
 import 'package:fruit_dashboard/core/widgets/custom_button.dart';
@@ -15,6 +16,7 @@ import 'package:fruit_dashboard/feature/add_product/presentaion/cubit/add_produc
 import 'package:fruit_dashboard/feature/add_product/presentaion/views/widget/image_field.dart';
 import 'package:fruit_dashboard/feature/add_product/presentaion/views/widget/is_feautred_check_box.dart';
 import 'package:fruit_dashboard/feature/add_product/presentaion/views/widget/is_organic_check_box.dart';
+import 'package:go_router/go_router.dart';
 
 class AddProductViewBody extends StatefulWidget {
   const AddProductViewBody({super.key});
@@ -122,7 +124,7 @@ class _AddProductViewBodyState extends State<AddProductViewBody> {
                   this.image = image;
                 },
               ),
-              SizedBox(height: 30),
+              SizedBox(height: 20),
               CustomButton(
                 color: AppColors.primaryColor,
                 text: 'Add Product',
@@ -135,23 +137,25 @@ class _AddProductViewBodyState extends State<AddProductViewBody> {
                         code: code,
                         description: description,
                         price: price,
-                        image: image! ,
+                        image: image!,
                         isFeatured: isFeatured,
                         expirationsMonths: expirationsMonths.toInt(),
                         numberOfCalories: numberOfCalories.toInt(),
                         unitAmount: unitAmount.toInt(),
                         isOrganic: isOrganic,
                         reviews: [
-                        ReviewEntity(
+                          ReviewEntity(
                             name: 'Shehab',
-                            image:'https://images.pexels.com/photos/635705/pexels-photo-635705.jpeg',
+                            image:
+                                'https://images.pexels.com/photos/635705/pexels-photo-635705.jpeg',
                             ratting: 3.4,
                             date: DateTime.now().toIso8601String(),
                             reviewDescription: 'Nice product',
-                          )
+                          ),
                         ],
                       );
                       context.read<AddProductCubit>().addProduct(input);
+                      GoRouter.of(context).push(AppRouter.dashboardRoute);
                     } else {
                       _autovalidateMode = AutovalidateMode.always;
                       setState(() {});
@@ -160,50 +164,8 @@ class _AddProductViewBodyState extends State<AddProductViewBody> {
                     showError(context);
                   }
                 },
-
-                ///////////////////////////////
-                // onPressed: () async {
-                //   if (image != null) {
-                //     if (_formKey.currentState!.validate()) {
-                //       _formKey.currentState!.save();
-
-                //       // ✅ أولاً نرفع الصورة إلى Cloudinary
-                //       final cloudService = CloudinaryService(
-                //         cloudName: 'dmi08rsft',
-                //         uploadPreset: 'unsigned_preset',
-                //       );
-
-                //       // نرفع الصورة اللي اختارها المستخدم
-                //       String imageUrl = await cloudService.uploadFile(
-                //         image!,
-                //         'products',
-                //       );
-
-                //       print('📸 رابط الصورة من Cloudinary: $imageUrl');
-
-                //       // ✅ ثانياً نجهز البيانات ونرسلها لـ Cubit
-                //       AddProductInputModel input = AddProductInputModel(
-                //         name: name,
-                //         code: code,
-                //         description: description,
-                //         price: price,
-                //         image: image!, // الملف نفسه
-                //         isFeatured: isFeatured,
-                //         imageUrl:
-                //             imageUrl, // 🔥 رابط الصورة الحقيقي من Cloudinary
-                //       );
-
-                //       context.read<AddProductCubit>().addProduct(input);
-                //     } else {
-                //       _autovalidateMode = AutovalidateMode.always;
-                //       setState(() {});
-                //     }
-                //   } else {
-                //     showError(context);
-                //   }
-                // },
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 30),
             ],
           ),
         ),
