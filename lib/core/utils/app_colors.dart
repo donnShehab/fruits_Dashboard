@@ -1,8 +1,11 @@
-import 'package:flutter/material.dart';
+/// Compatibility shim.
+///
+/// `AppColors` now lives in `core/theme/app_colors.dart`, which is the single
+/// source of truth. This file re-exports it so the existing imports in
+/// dashboard_view_body.dart, add_product_view_body.dart and custom_check_box.dart
+/// keep resolving without those widgets being touched.
+///
+/// Phase 2 repoints those three imports and deletes this file.
+library;
 
-abstract class AppColors {
-  static const Color primaryColor = Color(0xff1F5E3B);
-  static const Color lightPrimaryColor = Color(0xFF2D9F5D);
-  static const Color secondryColor = Color(0xFFF4A91F);
-  static const Color lightSecondryColor = Color(0xFFF8C76D);
-}
+export 'package:fruit_dashboard/core/theme/app_colors.dart';
